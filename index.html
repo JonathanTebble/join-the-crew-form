@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#668cff">
+  <title>Join The Crew - Reality Fishing Charters</title>
+  <link rel="stylesheet" href="https://www.bigcatreality.com/wp-content/themes/realityfishing/assets/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #333; }
+    .site { display: flex; flex-direction: column; min-height: 100vh; }
+    main { flex: 1; }
+    header { background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+    nav { margin-top: 1rem; }
+    .navbar-toggler { border: none; padding: 0.5rem; }
+    .navbar-toggler span { display: block; width: 25px; height: 3px; background: #333; margin: 5px 0; }
+    .nav { display: flex; list-style: none; gap: 2rem; }
+    .nav-item { position: relative; }
+    .nav-link { text-decoration: none; color: #333; font-weight: 500; }
+    .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: #fff; min-width: 200px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .nav-item:hover .dropdown-menu { display: flex; flex-direction: column; }
+    .dropdown-item { padding: 0.5rem 1rem; color: #333; text-decoration: none; }
+    .dropdown-item:hover { background: #f0f0f0; }
+    #title { background: url('https://www.bigcatreality.com/wp-content/uploads/2021/01/banner_default-scaled.jpg') center/cover; color: white; padding: 4rem 0; text-align: center; position: relative; }
+    #title::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.3); }
+    #title > * { position: relative; z-index: 1; }
+    .banner-title { font-size: 3rem; margin-bottom: 1rem; }
+    .social-navigation { display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; }
+    .socials { list-style: none; display: flex; gap: 1.5rem; }
+    .socials a { color: white; text-decoration: none; font-weight: 500; }
+    .socials a:hover { opacity: 0.8; }
+    .content-area { padding: 2rem 0; }
+    .application-portal { background: #f9f9f9; padding: 3rem 0; }
+    .col-lg-10 { max-width: 900px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden; }
+    .progress-tracker { list-style: none; }
+    .progress-tracker li { position: relative; padding-left: 40px; margin-bottom: 30px; font-weight: 500; color: #6b7280; }
+    .progress-tracker li span { position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: #d1d5db; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+    .progress-tracker li.active { color: #111827; font-weight: 600; }
+    .progress-tracker li.active span { background: #005ca9; }
+    .form-step { display: none; }
+    .form-step.active { display: block; }
+    .form-control { border: 1px solid #d1d5db; border-radius: 6px; padding: 6px 12px; font-size: 1rem; }
+    .form-control:focus { border-color: #005ca9; outline: none; box-shadow: 0 0 0 2px rgba(0,92,169,0.15); }
+    .form-label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+    .section-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; color: #111827; }
+    .btn { padding: 0.5rem 1.5rem; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; }
+    .btn-primary { background: #005ca9; color: white; }
+    .btn-primary:hover { background: #004a8a; }
+    .btn-outline-secondary { background: transparent; border: 2px solid #999; color: #333; }
+    .btn-outline-secondary:hover { background: #f0f0f0; }
+    .btn-success { background: #28a745; color: white; }
+    .btn-success:hover { background: #218838; }
+    .btn-icon-rocket { margin-bottom: 1rem; }
+    .d-none { display: none; }
+    .d-flex { display: flex; }
+    .justify-content-between { justify-content: space-between; }
+    .text-center { text-align: center; }
+    .text-white { color: white; }
+    .bg-dark { background: #2c3e50; color: white; }
+    .bg-dark a { color: white; }
+    .footer-nav { margin: 2rem 0; }
+    .footer-nav ul { list-style: none; }
+    .footer-nav a { color: white; text-decoration: none; }
+    .footer-nav a:hover { text-decoration: underline; }
+    .form-check-group { margin-bottom: 1.5rem; }
+    .form-check-group label { display: block; margin-bottom: 0.5rem; }
+    .form-check-group input[type="radio"], .form-check-group input[type="checkbox"] { margin-right: 0.5rem; }
+    .site-footer { background: #2c3e50; color: white; padding: 3rem 0 0; }
+    .row { display: flex; flex-wrap: wrap; margin: -15px; }
+    .row > * { flex-basis: 100%; padding: 15px; }
+    @media (min-width: 768px) {
+      .col-md-4 { flex-basis: 33.333%; }
+      .col-md-6 { flex-basis: 50%; }
+      .col-md-8 { flex-basis: 66.666%; }
+      .navbar { display: flex !important; }
+      .navbar-toggler { display: none; }
+      .nav { flex-direction: row !important; gap: 1.5rem; }
+      .socials { flex-wrap: wrap; }
+    }
+    @media (min-width: 1200px) {
+      .col-lg-10 { flex-basis: 83.333%; max-width: 900px; }
+      .col-xl-4 { flex-basis: 33.333%; }
+    }
+  </style>
+</head>
+<body class="page-template">
+<div id="page" class="site">
+  <header id="masthead" class="site-header">
+    <div class="container">
+      <div class="site-title"><a href="https://www.bigcatreality.com/">Reality Fishing Charters</a></div>
+      <nav id="site-navigation" class="navbar navbar-expand-lg">
+        <button class="navbar-toggler" type="button" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'flex' : 'none'">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="navbar-collapse" style="display:flex; flex-direction:column;">
+          <ul id="top-menu" class="nav navbar-nav main-nav">
+            <li class="nav-item"><a href="https://www.bigcatreality.com/" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="https://www.bigcatreality.com/about-us/fishing-trips/" class="nav-link">Fishing Trip Info</a></li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">Rocket Deals</a>
+              <ul class="dropdown-menu">
+                <li><a href="https://www.bigcatreality.com/rocket-deals/swains-reef-fishing-trips/" class="dropdown-item">Swains Reef</a></li>
+                <li><a href="https://www.bigcatreality.com/rocket-deals/coral-sea-fishing-trips/" class="dropdown-item">Coral Sea</a></li>
+                <li><a href="https://www.bigcatreality.com/rocket-deals/bunker-group-fishing-trips/" class="dropdown-item">Bunker Group</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a href="https://www.bigcatreality.com/faqs/" class="nav-link">FAQs</a></li>
+            <li class="nav-item"><a href="https://www.bigcatreality.com/contact-us/" class="nav-link">Contact Us</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div id="title" class="text-white">
+    <div class="cover">
+      <div class="container text-center">
+        <h1 class="banner-title">Join The Crew</h1>
+      </div>
+      <nav id="top-socials" class="social-navigation">
+        <ul class="socials">
+          <li><a href="https://www.facebook.com/Big-Cat-Reality-16608007646/" title="Facebook" target="_blank">Facebook</a></li>
+          <li><a href="https://www.instagram.com/bigcatreality" title="Instagram" target="_blank">Instagram</a></li>
+          <li><a href="https://www.youtube.com/user/bigcatreality" title="YouTube" target="_blank">YouTube</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div id="primary" class="content-area">
+    <main id="main" class="site-main container">
+      <div class="row">
+        <div style="flex-basis:100%;">
+          <article class="page">
+            <div class="entry-content">
+              <p class="lead" style="text-align: center; font-size: 1.2rem; margin: 2rem 0;">Are you looking to challenge yourself in an ever changing environment that will test and amaze you every day?</p>
+              <p style="text-align: center; margin-bottom: 2rem;">Apply here to join our amazing team of people that make "Trips of a Lifetime" happen for hundreds of excited people from around the world.</p>
+
+              <div class="application-portal">
+                <div class="row justify-content-center">
+                  <div class="col-lg-10">
+                    <div class="row g-0">
+                      <div class="col-md-4" style="flex-basis:100%; background:#f5f5f5; padding:2rem;">
+                        <h2 style="font-weight:bold; margin-bottom:2rem; color:#005ca9;">Join the Crew</h2>
+                        <ul class="progress-tracker">
+                          <li class="active"><span>1</span> Personal Details</li>
+                          <li><span>2</span> Experience</li>
+                          <li><span>3</span> Qualifications</li>
+                          <li><span>4</span> Crew Position</li>
+                          <li><span>5</span> Last Two Employers</li>
+                          <li><span>6</span> Attach Resume</li>
+                        </ul>
+                      </div>
+                      <div class="col-md-8" style="flex-basis:100%; padding:2rem;">
+                        <form id="join-crew-form">
+                          <div class="form-step active">
+                            <h3 class="section-title">Personal Details</h3>
+                            <div class="row">
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">First Name *</label><input type="text" class="form-control" name="firstName" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Last Name *</label><input type="text" class="form-control" name="lastName" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Email *</label><input type="email" class="form-control" name="email" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Mobile Phone *</label><input type="tel" class="form-control" name="mobile" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Telephone</label><input type="tel" class="form-control" name="telephone"></div>
+                              <div style="flex-basis:100%; padding:0.5rem;"><label class="form-label">Address *</label><input type="text" class="form-control" name="streetAddress" placeholder="Street Address" required></div>
+                              <div style="flex-basis:100%; padding:0.5rem;"><input type="text" class="form-control" name="addressLine2" placeholder="Address Line 2"></div>
+                              <div style="flex-basis:33.333%; padding:0.5rem;"><input type="text" class="form-control" name="city" placeholder="City" required></div>
+                              <div style="flex-basis:33.333%; padding:0.5rem;"><input type="text" class="form-control" name="state" placeholder="State" required></div>
+                              <div style="flex-basis:33.333%; padding:0.5rem;"><input type="text" class="form-control" name="postalCode" placeholder="Postal Code" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Best Time To Contact *</label><input type="text" class="form-control" name="bestTime" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Date of Birth *</label><input type="date" class="form-control" name="dob" required></div>
+                            </div>
+                          </div>
+
+                          <div class="form-step">
+                            <h3 class="section-title">Experience</h3>
+                            <div class="form-check-group"><label>Have you worked on a boat before? *</label><div><label><input type="radio" name="boat" required> Yes</label><label><input type="radio" name="boat"> No</label></div></div>
+                            <div class="form-check-group"><label>Do you experience sea sickness? *</label><div><label><input type="radio" name="sick" required> Yes</label><label><input type="radio" name="sick"> No</label></div></div>
+                            <div class="form-check-group"><label>Have you had experience processing fish? *</label><div><label><input type="radio" name="fish" required> Yes</label><label><input type="radio" name="fish"> No</label></div></div>
+                            <div class="form-check-group"><label>Have you had cleaning experience? *</label><div><label><input type="radio" name="clean" required> Yes</label><label><input type="radio" name="clean"> No</label></div></div>
+                            <div class="form-check-group"><label>If hired, would you have reliable transportation? *</label><div><label><input type="radio" name="transport" required> Yes</label><label><input type="radio" name="transport"> No</label></div></div>
+                            <div class="form-check-group"><label>I am a Non Smoker? *</label><div><label><input type="radio" name="smoke" required> Yes</label><label><input type="radio" name="smoke"> No</label></div></div>
+                            <div class="form-check-group"><label>I am an Australian Citizen? *</label><div><label><input type="radio" name="citizen" required> Yes</label><label><input type="radio" name="citizen"> No</label></div></div>
+                          </div>
+
+                          <div class="form-step">
+                            <h3 class="section-title">Qualifications</h3>
+                            <div class="form-check-group"><label>Do you hold a current ESS or STCW 95 Safety Training Certificate? *</label><div><label><input type="radio" name="ess" required> Yes</label><label><input type="radio" name="ess"> No</label></div></div>
+                            <div class="form-check-group"><label>Do you hold a current Senior First Aid Certificate? *</label><div><label><input type="radio" name="firstAid" required> Yes</label><label><input type="radio" name="firstAid"> No</label></div></div>
+                            <div class="form-check-group"><label>Do you hold a current RSA Certificate? *</label><div><label><input type="radio" name="rsa" required> Yes</label><label><input type="radio" name="rsa"> No</label></div></div>
+                            <div class="form-check-group"><label>Do you hold current marine qualifications? *</label><div><label><input type="radio" name="marine" required> Yes</label><label><input type="radio" name="marine"> No</label></div></div>
+                          </div>
+
+                          <div class="form-step">
+                            <h3 class="section-title">Crew Position</h3>
+                            <div class="form-check-group"><label>I am interested in the following positions: *</label><div><label><input type="checkbox" name="position" value="Master"> Master</label><label><input type="checkbox" name="position" value="Mate"> Mate</label><label><input type="checkbox" name="position" value="Chef"> Chef</label><label><input type="checkbox" name="position" value="Deckhand"> Deckhand</label></div></div>
+                            <div class="row">
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Position Type *</label><select class="form-control" name="positionType" required><option value="">Select...</option><option value="Full Time">Full Time</option><option value="Part Time">Part Time</option></select></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">When will you be available to start work? *</label><input type="date" class="form-control" name="startDate" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Expected Day Rate *</label><input type="text" class="form-control" name="dayRate" required></div>
+                              <div style="flex-basis:100%; padding:0.5rem;"><label class="form-label">How did you hear about Reality Fishing Charters?</label><input type="text" class="form-control" name="referral"></div>
+                            </div>
+                          </div>
+
+                          <div class="form-step">
+                            <h3 class="section-title">Last Two Employers</h3>
+                            <h5>Business One</h5>
+                            <div class="row">
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Business Name*</label><input type="text" class="form-control" name="business1Name" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Business Address</label><input type="text" class="form-control" name="business1Address"></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Contact Person's Position</label><input type="text" class="form-control" name="contact1Position"></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Contact Person's Name*</label><input type="text" class="form-control" name="contact1Name" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Contact Person's Number*</label><input type="text" class="form-control" name="contact1Number" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">From Date*</label><input type="date" class="form-control" name="from1" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">To Date*</label><input type="date" class="form-control" name="to1" required></div>
+                              <div style="flex-basis:100%; padding:0.5rem;"><label class="form-label">Explanation of Position Held*</label><input type="text" class="form-control" name="position1Explanation"></div>
+                              <div style="flex-basis:100%; padding:0.5rem;"><label class="form-label">Reasons for leaving*</label><select class="form-control" name="reason1" required><option value="">Select...</option><option value="Still there currently">Still there currently</option><option value="Resigned">Resigned</option><option value="Terminated">Terminated</option><option value="Laid Off">Laid Off</option></select></div>
+                            </div>
+                            <h5 style="margin-top:2rem;">Business Two</h5>
+                            <div class="row">
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Business Address</label><input type="text" class="form-control" name="business2Address"></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Contact Person's Position</label><input type="text" class="form-control" name="contact2Position"></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Contact Person's Name*</label><input type="text" class="form-control" name="contact2Name" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">Contact Person's Number*</label><input type="text" class="form-control" name="contact2Number" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">From Date*</label><input type="date" class="form-control" name="from2" required></div>
+                              <div style="flex-basis:50%; padding:0.5rem;"><label class="form-label">To Date*</label><input type="date" class="form-control" name="to2" required></div>
+                              <div style="flex-basis:100%; padding:0.5rem;"><label class="form-label">Explanation of Position Held*</label><input type="text" class="form-control" name="position2Explanation"></div>
+                              <div style="flex-basis:100%; padding:0.5rem;"><label class="form-label">Reasons for leaving*</label><select class="form-control" name="reason2" required><option value="">Select...</option><option value="Still there currently">Still there currently</option><option value="Resigned">Resigned</option><option value="Terminated">Terminated</option><option value="Laid Off">Laid Off</option></select></div>
+                            </div>
+                          </div>
+
+                          <div class="form-step">
+                            <h3 class="section-title">Attach Resume</h3>
+                            <label class="form-label">Upload Resume (Optional, max 10MB)</label>
+                            <input type="file" class="form-control" name="resume" accept=".pdf,.jpg,.png,.doc,.docx">
+                          </div>
+
+                          <div class="d-flex justify-content-between" style="margin-top:2rem; gap:1rem;">
+                            <button type="button" class="btn btn-outline-secondary" id="prevBtn">Back</button>
+                            <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+                            <button type="submit" class="btn btn-success d-none" id="submitBtn">Submit</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer id="colophon" class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="row">
+        <div style="flex-basis:100%; text-align:center; margin-bottom:2rem;">
+          <h2 style="margin-bottom:1rem;">Contact Us</h2>
+          <p><a href="mailto:info@bigcatreality.com">info@bigcatreality.com</a></p>
+          <p><a href="mailto:bookings@bigcatreality.com">bookings@bigcatreality.com</a></p>
+          <p>146 Buss Street, Burnett Heads Qld 4670</p>
+        </div>
+      </div>
+      <div style="text-align:center; padding-top:2rem; border-top:1px solid #444;">
+        <p>&copy; 2025 Reality Fishing Charters | All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+const steps = document.querySelectorAll(".form-step");
+const tracker = document.querySelectorAll(".progress-tracker li");
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
+const submitBtn = document.getElementById("submitBtn");
+let currentStep = 0;
+
+function updateForm() {
+  steps.forEach((step, i) => step.classList.toggle("active", i === currentStep));
+  tracker.forEach((li, i) => li.classList.toggle("active", i === currentStep));
+  prevBtn.style.display = currentStep === 0 ? "none" : "inline-block";
+  nextBtn.style.display = currentStep === steps.length - 1 ? "none" : "inline-block";
+  submitBtn.classList.toggle("d-none", currentStep !== steps.length - 1);
+  document.querySelector('.application-portal').scrollIntoView({ behavior: 'smooth' });
+}
+
+nextBtn.addEventListener("click", () => {
+  if (currentStep < steps.length - 1) currentStep++;
+  updateForm();
+});
+
+prevBtn.addEventListener("click", () => {
+  if (currentStep > 0) currentStep--;
+  updateForm();
+});
+
+updateForm();
+</script>
+</body>
+</html>
